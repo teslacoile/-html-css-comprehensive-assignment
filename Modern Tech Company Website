@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InnovateTech Solutions | Your Partner in Digital Transformation</title>
+    <meta name="description" content="InnovateTech Solutions offers cutting-edge technology services including web development, mobile apps, and IT consulting.">
+    <!-- Tailwind CSS CDN for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for elements not covered by Tailwind or for specific layouts */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Hero image with a clean overlay and text positioning */
+        .hero-image {
+            background-image: url('https://placehold.co/1200x600/007BFF/FFFFFF?text=InnovateTech+Solutions');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .page-content {
+            min-height: calc(100vh - 128px); /* Full height minus header and footer height */
+        }
+        
+        .contact-form fieldset {
+            border-color: #e2e8f0;
+        }
+        
+        /* Utility for screen readers only, for a11y */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Simple animation for pages fading in */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 dark:bg-gray-950 dark:text-gray-200 transition-colors duration-500">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white dark:bg-gray-900 shadow-lg sticky top-0 z-50 transition-colors duration-500">
+        <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-3 text-gray-900 dark:text-white font-bold text-xl md:text-2xl" onclick="showPage('home-page');">
+                <img src="https://placehold.co/50x50/007BFF/FFFFFF?text=IT" alt="InnovateTech Logo" class="rounded-full">
+                <span>InnovateTech Solutions</span>
+            </a>
+            <nav class="hidden md:flex items-center space-x-6">
+                <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors" onclick="showPage('home-page');">Home</a>
+                <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors" onclick="showPage('about-page');">About Us</a>
+                <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors" onclick="showPage('contact-page');">Contact</a>
+                <a href="#" class="px-5 py-2 rounded-full bg-blue-600 dark:bg-blue-700 text-white font-bold hover:bg-blue-700 dark:hover:bg-blue-600 transition-colors" onclick="showPage('contact-page');">Get Started</a>
+                <!-- Dark Mode Toggle Button -->
+                <button id="theme-toggle" class="p-2 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                    <svg id="sun-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <svg id="moon-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </nav>
+            <button id="menu-toggle" class="md:hidden text-gray-600 dark:text-gray-300 focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-900 shadow-inner pb-4 transition-colors duration-500">
+            <nav class="flex flex-col items-center space-y-4">
+                <a href="#" class="w-full text-center px-4 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" onclick="showPage('home-page'); hideMobileMenu();">Home</a>
+                <a href="#" class="w-full text-center px-4 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" onclick="showPage('about-page'); hideMobileMenu();">About Us</a>
+                <a href="#" class="w-full text-center px-4 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" onclick="showPage('contact-page'); hideMobileMenu();">Contact</a>
+                <a href="#" class="w-full text-center px-4 py-2 rounded-full bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors" onclick="showPage('contact-page'); hideMobileMenu();">Get Started</a>
+                <!-- Dark Mode Toggle Button for mobile -->
+                <button id="theme-toggle-mobile" class="p-2 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                    <svg id="sun-icon-mobile" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <svg id="moon-icon-mobile" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="page-content">
+        <!-- Home Page Section -->
+        <div id="home-page" class="fade-in">
+            <!-- Hero Section -->
+            <section class="bg-blue-600 text-white py-16 md:py-24 rounded-b-3xl">
+                <div class="container mx-auto px-4 text-center">
+                    <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">Innovate. Create. Elevate.</h1>
+                    <p class="mt-4 text-lg md:text-xl font-light max-w-2xl mx-auto">Your partner in digital transformation. We build powerful and scalable solutions for the future.</p>
+                    <div class="mt-8 flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#services" class="px-8 py-3 rounded-full bg-white text-blue-600 font-bold hover:bg-gray-200 transition-colors" onclick="document.getElementById('services-section').scrollIntoView({ behavior: 'smooth' });">Our Services</a>
+                        <a href="#" class="px-8 py-3 rounded-full border border-white text-white font-bold hover:bg-white hover:text-blue-600 transition-colors" onclick="showPage('contact-page');">Talk to Us</a>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Services Section -->
+            <section id="services-section" class="py-16 bg-white dark:bg-gray-800 rounded-3xl -mt-8 mx-4 md:mx-auto shadow-xl transition-colors duration-500">
+                <div class="container mx-auto px-4">
+                    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-900 dark:text-white">Our Core Services</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <article class="p-8 bg-gray-50 dark:bg-gray-900 rounded-2xl shadow-md transform transition-transform hover:-translate-y-2 hover:shadow-lg duration-500">
+                            <div class="text-5xl mb-4 text-blue-600">💻</div>
+                            <h3 class="text-xl font-bold mb-2 text-gray-900 dark:text-gray-100">Web Development</h3>
+                            <p class="text-gray-600 dark:text-gray-400">Crafting responsive, high-performance websites and web applications tailored to your needs.</p>
+                            <a href="#" class="text-blue-600 font-semibold mt-4 block hover:underline">Learn More &rarr;</a>
+                        </article>
+                        <article class="p-8 bg-gray-50 dark:bg-gray-900 rounded-2xl shadow-md transform transition-transform hover:-translate-y-2 hover:shadow-lg duration-500 relative">
+                            <div class="text-5xl mb-4 text-blue-600">📱</div>
+                            <h3 class="text-xl font-bold mb-2 text-gray-900 dark:text-gray-100">Mobile Apps</h3>
+                            <p class="text-gray-600 dark:text-gray-400">Building intuitive and powerful native and cross-platform mobile applications for iOS and Android.</p>
+                            <a href="#" class="text-blue-600 font-semibold mt-4 block hover:underline">Learn More &rarr;</a>
+                            <div class="absolute top-4 right-4 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">New!</div>
+                        </article>
+                        <article class="p-8 bg-gray-50 dark:bg-gray-900 rounded-2xl shadow-md transform transition-transform hover:-translate-y-2 hover:shadow-lg duration-500">
+                            <div class="text-5xl mb-4 text-blue-600">☁️</div>
+                            <h3 class="text-xl font-bold mb-2 text-gray-900 dark:text-gray-100">Cloud Solutions</h3>
+                            <p class="text-gray-600 dark:text-gray-400">Providing scalable and secure cloud infrastructure and migration services to power your business.</p>
+                            <a href="#" class="text-blue-600 font-semibold mt-4 block hover:underline">Learn More &rarr;</a>
+                        </article>
+                        <article class="p-8 bg-gray-50 dark:bg-gray-900 rounded-2xl shadow-md transform transition-transform hover:-translate-y-2 hover:shadow-lg duration-500">
+                            <div class="text-5xl mb-4 text-blue-600">🧠</div>
+                            <h3 class="text-xl font-bold mb-2 text-gray-900 dark:text-gray-100">AI & Machine Learning</h3>
+                            <p class="text-gray-600 dark:text-gray-400">Integrating intelligent algorithms to automate processes and gain valuable insights from your data.</p>
+                            <a href="#" class="text-blue-600 font-semibold mt-4 block hover:underline">Learn More &rarr;</a>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Preview Section -->
+            <section class="py-16 bg-gray-100 dark:bg-gray-950 transition-colors duration-500">
+                <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl font-bold mb-4 text-gray-900 dark:text-white">Who We Are</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">InnovateTech Solutions is a team of passionate technologists dedicated to creating innovative digital solutions. Since our founding in 2010, we've helped businesses of all sizes navigate the complexities of the digital world and achieve their goals.</p>
+                        <p class="text-gray-600 dark:text-gray-400">We believe in a client-centric approach, working closely with you to understand your unique challenges and deliver a solution that not only meets your requirements but exceeds your expectations.</p>
+                        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <article>
+                                <h3 class="text-xl font-semibold mb-2 text-blue-600 dark:text-blue-400">Our Mission</h3>
+                                <p class="text-gray-600 dark:text-gray-400">To empower businesses through technology, building a more connected and efficient world.</p>
+                            </article>
+                            <article>
+                                <h3 class="text-xl font-semibold mb-2 text-blue-600 dark:text-blue-400">Our Vision</h3>
+                                <p class="text-gray-600 dark:text-gray-400">To be the leading global provider of innovative and sustainable tech solutions.</p>
+                            </article>
+                        </div>
+                    </div>
+                    <aside class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg transition-colors duration-500">
+                        <h3 class="text-2xl font-bold mb-4 text-gray-900 dark:text-white">By the Numbers</h3>
+                        <dl class="grid grid-cols-2 gap-y-6">
+                            <dt class="text-4xl font-extrabold text-blue-600 dark:text-blue-400">200+</dt>
+                            <dd class="text-gray-600 dark:text-gray-400 self-center">Projects Completed</dd>
+                            <dt class="text-4xl font-extrabold text-blue-600 dark:text-blue-400">150+</dt>
+                            <dd class="text-gray-600 dark:text-gray-400 self-center">Happy Clients</dd>
+                            <dt class="text-4xl font-extrabold text-blue-600 dark:text-blue-400">10+</dt>
+                            <dd class="text-gray-600 dark:text-gray-400 self-center">Years in Business</dd>
+                        </dl>
+                    </aside>
+                </div>
+            </section>
+        </div>
+
+        <!-- About Us Page Section -->
+        <div id="about-page" class="hidden fade-in">
+            <section class="py-16">
+                <div class="container mx-auto px-4">
+                    <h1 class="text-3xl md:text-4xl font-bold text-center mb-8 text-gray-900 dark:text-white">About InnovateTech Solutions</h1>
+                    
+                    <!-- Company History Section -->
+                    <div class="max-w-4xl mx-auto mb-16">
+                        <h2 class="text-2xl font-bold mb-6 text-gray-900 dark:text-white">Our Journey Through Time</h2>
+                        <ol class="relative border-l border-blue-600 dark:border-blue-400 ml-4 pl-8">
+                            <li class="mb-8">
+                                <div class="absolute w-4 h-4 bg-blue-600 rounded-full mt-1.5 -left-2 border border-white dark:border-gray-950"></div>
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-white">2010: The Foundation</h3>
+                                <p class="text-gray-600 dark:text-gray-400 mt-2">InnovateTech was founded by two friends in a garage with a shared passion for technology and a vision to make it accessible to everyone.</p>
+                            </li>
+                            <li class="mb-8">
+                                <div class="absolute w-4 h-4 bg-blue-600 rounded-full mt-1.5 -left-2 border border-white dark:border-gray-950"></div>
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-white">2015: First Major Project</h3>
+                                <p class="text-gray-600 dark:text-gray-400 mt-2">We landed our first significant client, a global e-commerce giant, solidifying our reputation in the industry.</p>
+                            </li>
+                            <li class="mb-8">
+                                <div class="absolute w-4 h-4 bg-blue-600 rounded-full mt-1.5 -left-2 border border-white dark:border-gray-950"></div>
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-white">2020: Expansion and Growth</h3>
+                                <p class="text-gray-600 dark:text-gray-400 mt-2">Our team expanded to over 50 professionals, and we moved into our first official office space, launching our dedicated R&D division.</p>
+                            </li>
+                            <li class="mb-8">
+                                <div class="absolute w-4 h-4 bg-blue-600 rounded-full mt-1.5 -left-2 border border-white dark:border-gray-950"></div>
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-white">2025: Global Reach</h3>
+                                <p class="text-gray-600 dark:text-gray-400 mt-2">Today, we serve clients on five continents, with a renewed focus on sustainable and ethical AI development.</p>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- Team Section -->
+                    <div class="max-w-6xl mx-auto mb-16">
+                        <h2 class="text-2xl font-bold text-center mb-8 text-gray-900 dark:text-white">Meet Our Team</h2>
+                        <div class="flex flex-col md:flex-row justify-center space-y-8 md:space-y-0 md:space-x-8">
+                            <section class="flex-1 p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-lg text-center transition-colors duration-500">
+                                <img src="https://placehold.co/150x150/007BFF/FFFFFF?text=Jane" alt="Photo of Jane Doe, CEO" class="rounded-full mx-auto w-32 h-32 md:w-40 md:h-40 object-cover border-4 border-blue-600 dark:border-blue-400 mb-4">
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-white">Jane Doe</h3>
+                                <p class="text-blue-600 dark:text-blue-400 font-semibold italic">Chief Executive Officer</p>
+                                <p class="text-gray-600 dark:text-gray-400 mt-2">Jane is a visionary leader with over 20 years of experience in tech and innovation.</p>
+                            </section>
+                            <section class="flex-1 p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-lg text-center transition-colors duration-500">
+                                <img src="https://placehold.co/150x150/007BFF/FFFFFF?text=John" alt="Photo of John Smith, CTO" class="rounded-full mx-auto w-32 h-32 md:w-40 md:h-40 object-cover border-4 border-blue-600 dark:border-blue-400 mb-4">
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-white">John Smith</h3>
+                                <p class="text-blue-600 dark:text-blue-400 font-semibold italic">Chief Technology Officer</p>
+                                <p class="text-gray-600 dark:text-gray-400 mt-2">John is a programming prodigy who spearheads our technical projects and research.</p>
+                            </section>
+                            <section class="flex-1 p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-lg text-center transition-colors duration-500">
+                                <img src="https://placehold.co/150x150/007BFF/FFFFFF?text=Emily" alt="Photo of Emily Chen, Lead Designer" class="rounded-full mx-auto w-32 h-32 md:w-40 md:h-40 object-cover border-4 border-blue-600 dark:border-blue-400 mb-4">
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-white">Emily Chen</h3>
+                                <p class="text-blue-600 dark:text-blue-400 font-semibold italic">Lead UX/UI Designer</p>
+                                <p class="text-gray-600 dark:text-gray-400 mt-2">Emily ensures every product we build is not only functional but also a joy to use.</p>
+                            </section>
+                        </div>
+                    </div>
+
+                    <!-- Values Section -->
+                    <div class="max-w-4xl mx-auto">
+                        <h2 class="text-2xl font-bold text-center mb-8 text-gray-900 dark:text-white">Our Core Values</h2>
+                        <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            <li class="flex items-start space-x-4">
+                                <div class="text-4xl text-blue-600 dark:text-blue-400">💡</div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Innovation</h3>
+                                    <p class="text-gray-600 dark:text-gray-400">We constantly seek new ways to solve old problems, staying at the forefront of technology.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start space-x-4">
+                                <div class="text-4xl text-blue-600 dark:text-blue-400">🤝</div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Collaboration</h3>
+                                    <p class="text-gray-600 dark:text-gray-400">Great ideas are born from teamwork. We foster an environment of open communication and respect.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start space-x-4">
+                                <div class="text-4xl text-blue-600 dark:text-blue-400">✨</div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Excellence</h3>
+                                    <p class="text-gray-600 dark:text-gray-400">We are committed to delivering the highest quality in everything we do, from code to customer service.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Contact Page Section -->
+        <div id="contact-page" class="hidden fade-in">
+            <section class="py-16">
+                <div class="container mx-auto px-4">
+                    <h1 class="text-3xl md:text-4xl font-bold text-center mb-8 text-gray-900 dark:text-white">Contact InnovateTech Solutions</h1>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-5xl mx-auto mb-12">
+                        <!-- Contact Info & Office Hours -->
+                        <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg transition-colors duration-500">
+                            <h2 class="text-2xl font-bold mb-4 text-gray-900 dark:text-white">Our Location & Hours</h2>
+                            <address class="not-italic text-gray-600 dark:text-gray-400 mb-6">
+                                InnovateTech Solutions HQ<br>
+                                123 Tech Drive<br>
+                                Silicon Valley, CA 90210<br>
+                                USA
+                            </address>
+                            <p class="text-gray-600 dark:text-gray-400"><strong>Phone:</strong> <a href="tel:+15551234567" class="text-blue-600 dark:text-blue-400 hover:underline">+1 (555) 123-4567</a></p>
+                            <p class="text-gray-600 dark:text-gray-400 mb-6"><strong>Email:</strong> <a href="mailto:info@innovatetech.com" class="text-blue-600 dark:text-blue-400 hover:underline">info@innovatetech.com</a></p>
+
+                            <h3 class="text-xl font-bold mb-2 text-gray-900 dark:text-white">Office Hours</h3>
+                            <table class="w-full text-gray-600 dark:text-gray-400 border-collapse">
+                                <thead>
+                                    <tr>
+                                        <th class="border border-gray-300 dark:border-gray-600 p-3 text-left bg-gray-100 dark:bg-gray-700">Day</th>
+                                        <th class="border border-gray-300 dark:border-gray-600 p-3 text-left bg-gray-100 dark:bg-gray-700">Hours</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="border border-gray-300 dark:border-gray-600 p-3">Monday - Friday</td>
+                                        <td class="border border-gray-300 dark:border-gray-600 p-3">9:00 AM - 5:00 PM</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-gray-300 dark:border-gray-600 p-3">Saturday</td>
+                                        <td class="border border-gray-300 dark:border-gray-600 p-3">10:00 AM - 2:00 PM</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-gray-300 dark:border-gray-600 p-3">Sunday</td>
+                                        <td class="border border-gray-300 dark:border-gray-600 p-3">Closed</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Contact Form -->
+                        <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg transition-colors duration-500">
+                            <h2 class="text-2xl font-bold mb-4 text-gray-900 dark:text-white">Request a Quote</h2>
+                            <form action="#" method="post" class="space-y-6">
+                                <fieldset class="border border-gray-300 dark:border-gray-600 p-6 rounded-xl">
+                                    <legend class="text-lg font-bold text-blue-600 dark:text-blue-400 px-2">Your Information</legend>
+                                    <div>
+                                        <label for="fullName" class="block text-sm font-semibold mb-1">Full Name:</label>
+                                        <input type="text" id="fullName" name="fullName" required class="w-full p-3 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    </div>
+                                    <div>
+                                        <label for="email" class="block text-sm font-semibold mb-1">Email:</label>
+                                        <input type="email" id="email" name="email" required class="w-full p-3 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    </div>
+                                    <div>
+                                        <label for="phone" class="block text-sm font-semibold mb-1">Phone Number:</label>
+                                        <input type="tel" id="phone" name="phone" class="w-full p-3 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    </div>
+                                    <div>
+                                        <label for="company" class="block text-sm font-semibold mb-1">Company/Organization:</label>
+                                        <input type="text" id="company" name="company" class="w-full p-3 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    </div>
+                                </fieldset>
+
+                                <fieldset class="border border-gray-300 dark:border-gray-600 p-6 rounded-xl">
+                                    <legend class="text-lg font-bold text-blue-600 dark:text-blue-400 px-2">Project Details</legend>
+                                    <div>
+                                        <label for="serviceInterest" class="block text-sm font-semibold mb-1">Service Interest:</label>
+                                        <select id="serviceInterest" name="serviceInterest" class="w-full p-3 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                            <option value="web-development">Web Development</option>
+                                            <option value="mobile-apps">Mobile Apps</option>
+                                            <option value="consulting">Consulting</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="mt-4">
+                                        <p class="block text-sm font-semibold mb-1">Project Timeline:</p>
+                                        <div class="flex flex-wrap gap-4">
+                                            <label><input type="radio" id="asap" name="timeline" value="asap" checked class="mr-2"> ASAP</label>
+                                            <label><input type="radio" id="1-3-months" name="timeline" value="1-3-months" class="mr-2"> 1-3 months</label>
+                                            <label><input type="radio" id="3-6-months" name="timeline" value="3-6-months" class="mr-2"> 3-6 months</label>
+                                            <label><input type="radio" id="6-plus-months" name="timeline" value="6-plus-months" class="mr-2"> 6+ months</label>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4">
+                                        <label for="budget" class="block text-sm font-semibold mb-2">Budget Range:</label>
+                                        <div class="flex justify-between text-sm text-gray-600 dark:text-gray-400 mb-1">
+                                            <span>$5k</span><span>$50k</span><span>$100k+</span>
+                                        </div>
+                                        <input type="range" id="budget" name="budget" min="0" max="100" step="10" value="50" class="w-full">
+                                    </div>
+                                    <div class="mt-4">
+                                        <p class="block text-sm font-semibold mb-1">Project Type:</p>
+                                        <div class="flex flex-wrap gap-4">
+                                            <label><input type="checkbox" name="projectType" value="new-website" class="mr-2"> New Website</label>
+                                            <label><input type="checkbox" name="projectType" value="redesign" class="mr-2"> Redesign</label>
+                                            <label><input type="checkbox" name="projectType" value="mobile-app" class="mr-2"> Mobile App</label>
+                                            <label><input type="checkbox" name="projectType" value="e-commerce" class="mr-2"> E-commerce</label>
+                                            <label><input type="checkbox" name="projectType" value="other" class="mr-2"> Other</label>
+                                        </div>
+                                    </div>
+                                </fieldset>
+
+                                <fieldset class="border border-gray-300 dark:border-gray-600 p-6 rounded-xl">
+                                    <legend class="text-lg font-bold text-blue-600 dark:text-blue-400 px-2">Your Message</legend>
+                                    <div>
+                                        <label for="message" class="block text-sm font-semibold mb-1">Project Description:</label>
+                                        <textarea id="message" name="message" rows="4" required class="w-full p-3 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                                    </div>
+                                    <div>
+                                        <label for="fileUpload" class="block text-sm font-semibold mb-1">Attach Requirements (docs only):</label>
+                                        <input type="file" id="fileUpload" name="fileUpload" accept=".doc,.docx,.pdf" class="w-full text-gray-600 dark:text-gray-400">
+                                    </div>
+                                    <div class="mt-4">
+                                        <p class="block text-sm font-semibold mb-1">Preferred Contact Method:</p>
+                                        <div class="flex flex-wrap gap-4">
+                                            <label><input type="radio" id="contact-email" name="contactMethod" value="email" checked class="mr-2"> Email</label>
+                                            <label><input type="radio" id="contact-phone" name="contactMethod" value="phone" class="mr-2"> Phone</label>
+                                            <label><input type="radio" id="contact-video" name="contactMethod" value="video" class="mr-2"> Video Call</label>
+                                        </div>
+                                    </div>
+                                </fieldset>
+
+                                <fieldset class="border border-gray-300 dark:border-gray-600 p-6 rounded-xl">
+                                    <legend class="sr-only">Terms and Newsletter</legend>
+                                    <div class="space-y-4">
+                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                                            <input type="checkbox" name="terms" required class="mr-2">
+                                            I agree to the <a href="#" class="text-blue-600 dark:text-blue-400 hover:underline">Terms of Service</a> and <a href="#" class="text-blue-600 dark:text-blue-400 hover:underline">Privacy Policy</a>
+                                        </label>
+                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                                            <input type="checkbox" name="newsletter" class="mr-2">
+                                            Subscribe to our newsletter
+                                        </label>
+                                    </div>
+                                </fieldset>
+
+                                <div class="flex flex-col sm:flex-row justify-end space-y-4 sm:space-y-0 sm:space-x-4 mt-6">
+                                    <button type="submit" class="px-6 py-3 rounded-full bg-blue-600 dark:bg-blue-700 text-white font-bold hover:bg-blue-700 dark:hover:bg-blue-600 transition-colors">Submit Request</button>
+                                    <button type="reset" class="px-6 py-3 rounded-full bg-gray-600 dark:bg-gray-700 text-white font-bold hover:bg-gray-700 dark:hover:bg-gray-600 transition-colors">Reset Form</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 dark:bg-gray-950 text-gray-300 py-12 mt-auto transition-colors duration-500">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+            <div>
+                <h4 class="text-xl font-bold text-white mb-4">InnovateTech Solutions</h4>
+                <p>Leading the way in digital innovation and technology services.</p>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold text-white mb-4">Contact Us</h4>
+                <p class="mb-1">123 Tech Drive, Silicon Valley, CA 90210</p>
+                <p class="mb-1">Email: <a href="mailto:info@innovatetech.com" class="hover:underline">info@innovatetech.com</a></p>
+                <p class="mb-1">Phone: <a href="tel:+15551234567" class="hover:underline">+1 (555) 123-4567</a></p>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold text-white mb-4">Follow Us</h4>
+                <div class="flex justify-center md:justify-start space-x-4 text-2xl">
+                    <a href="#" aria-label="Facebook" class="hover:text-blue-500"><i class="fab fa-facebook-square"></i></a>
+                    <a href="#" aria-label="Twitter" class="hover:text-blue-500"><i class="fab fa-twitter-square"></i></a>
+                    <a href="#" aria-label="LinkedIn" class="hover:text-blue-500"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 mt-8 pt-6 text-center text-sm">
+            <p>&copy; 2025 InnovateTech Solutions. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple client-side routing to show/hide sections
+        const pages = ['home-page', 'about-page', 'contact-page'];
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuToggle = document.getElementById('menu-toggle');
+
+        function showPage(pageId) {
+            pages.forEach(id => {
+                const page = document.getElementById(id);
+                if (id === pageId) {
+                    page.classList.remove('hidden');
+                    page.classList.add('fade-in');
+                } else {
+                    page.classList.add('hidden');
+                }
+            });
+        }
+        
+        function hideMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Dark Mode Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+        const body = document.body;
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+        const sunIconMobile = document.getElementById('sun-icon-mobile');
+        const moonIconMobile = document.getElementById('moon-icon-mobile');
+
+        // Check for saved theme preference in local storage
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            body.classList.add(savedTheme);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            // Check for system preference if no local storage preference is found
+            body.classList.add('dark');
+        }
+
+        function updateIcons() {
+            if (body.classList.contains('dark')) {
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+                sunIconMobile.classList.remove('hidden');
+                moonIconMobile.classList.add('hidden');
+            } else {
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+                sunIconMobile.classList.add('hidden');
+                moonIconMobile.classList.remove('hidden');
+            }
+        }
+
+        function toggleTheme() {
+            body.classList.toggle('dark');
+            const newTheme = body.classList.contains('dark') ? 'dark' : '';
+            localStorage.setItem('theme', newTheme);
+            updateIcons();
+        }
+
+        themeToggle.addEventListener('click', toggleTheme);
+        themeToggleMobile.addEventListener('click', toggleTheme);
+
+        // Initialize icons on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('home-page');
+            updateIcons();
+        });
+    </script>
+</body>
+</html>
